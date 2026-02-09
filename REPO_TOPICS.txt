@@ -1,0 +1,8 @@
+oracle
+sql
+plsql
+banking-systems
+enterprise
+performance
+pagination
+analytic-functions

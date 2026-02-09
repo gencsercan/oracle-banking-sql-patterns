@@ -1,0 +1,16 @@
+services:
+  oracle:
+    # Note: This image is pulled from Docker Hub. Replace with your preferred Oracle image if needed.
+    image: gvenzl/oracle-free:23-slim
+    container_name: oracle-free
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: APP
+      APP_USER_PASSWORD: app
+    healthcheck:
+      test: ["CMD", "bash", "-lc", "echo 'select 1 from dual;' | sqlplus -s APP/app@//localhost:1521/FREEPDB1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
